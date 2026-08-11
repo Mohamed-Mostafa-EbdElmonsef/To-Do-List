@@ -1,0 +1,92 @@
+﻿html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+
+/* Make the whole page fill the screen */
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Main content takes remaining screen height */
+main {
+    flex: 1;
+    display: flex;
+}
+
+
+/* =========================
+   HERO
+   ========================= */
+
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-image: url('/images/photo-1517842645767-c639042777db.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Dark overlay */
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+
+/* Content */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+    padding: 30px;
+    text-align: center;
+    color: white;
+}
+
+
+    /* Heading */
+
+    .hero-content h1 {
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+
+    /* Paragraph */
+
+    .hero-content p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        margin-bottom: 0;
+        text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+    }
+
+
+    /* Button */
+
+    .hero-content .btn {
+        transition: all 0.3s ease;
+    }
+
+
+        .hero-content .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }

@@ -1,0 +1,51 @@
+﻿@model IEnumerable<ToDoTask>
+
+<div class="container">
+    <h2>ToDoItem List</h2>
+    <a href="/Task/Create" class="btn">Add New Task</a>
+    <div class="container mt-5">
+        <div class="d-flex align-items-end gap-2">
+            <div>
+                <label for="dateInput" class="form-label">Date</label>
+                <input type="date" id="dateInput" class="form-control">
+            </div>
+            <button type="button" class="btn btn-dark" onclick="searchDate()">
+                <i class="bi bi-search"></i> Search
+            </button>
+        </div>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Description</th>
+                <th scope="col">DeadLine</th>
+                <th scope="col">File</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    
+                    <td>@item.Title</td>
+                    <td>@item.Description</td>
+                    <td>@item.DeadLine</td>
+                    <td>@item.File</td>
+                    <td>
+                        <a href="/Task/Update/@item.Id" class="btn">Edit</a>
+                        <a href="/Task/Delete/@item.Id" class="btn">Delete</a>
+                    </td>
+                    
+                    
+                </tr>
+                
+            }
+
+        </tbody>
+    </table>
+
+
+</div>
+
