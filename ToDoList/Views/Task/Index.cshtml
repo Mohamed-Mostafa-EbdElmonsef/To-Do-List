@@ -1,51 +1,192 @@
 ﻿@model IEnumerable<ToDoTask>
 
-<div class="container">
-    <h2>ToDoItem List</h2>
-    <a href="/Task/Create" class="btn">Add New Task</a>
-    <div class="container mt-5">
-        <div class="d-flex align-items-end gap-2">
-            <div>
-                <label for="dateInput" class="form-label">Date</label>
-                <input type="date" id="dateInput" class="form-control">
-            </div>
-            <button type="button" class="btn btn-dark" onclick="searchDate()">
-                <i class="bi bi-search"></i> Search
-            </button>
+<div class="container py-5">
+
+    
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="bi bi-check2-square"></i> To-Do Tasks
+            </h2>
+            <p class="text-muted mb-0">Manage your tasks and deadlines</p>
+        </div>
+
+        <a asp-controller="Task"
+           asp-action="Create"
+           class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Add New Task
+        </a>
+    </div>
+
+
+   
+    <!-- Search Card -->
+    <div class="card shadow-sm border-0 rounded-4 mb-4">
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-search"></i> Search Tasks
+            </h5>
+
+            <form method="get" asp-controller="Task" asp-action="Index">
+
+                <div class="row align-items-end g-3">
+
+                    <div class="col-md-5">
+                        <label for="dateInput" class="form-label fw-semibold">
+                            Search by Deadline
+                        </label>
+
+                        <input type="date"
+                               id="dateInput"
+                               name="deadline"
+                               class="form-control form-control-lg" />
+                    </div>
+
+                    <div class="col-md-auto">
+                        <button type="submit"
+                                class="btn btn-dark btn-lg">
+                            <i class="bi bi-search"></i>
+                            Search
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
         </div>
     </div>
-    <table class="table">
-        <thead>
-            <tr>
-                <th scope="col">Title</th>
-                <th scope="col">Description</th>
-                <th scope="col">DeadLine</th>
-                <th scope="col">File</th>
-                <th scope="col">Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
+
+
+    <!-- Tasks Table -->
+    <div class="card shadow-sm border-0 rounded-4">
+
+        <div class="card-header bg-white border-0 pt-4 px-4">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-list-task"></i> Task List
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">Title</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Deadline</th>
+                            <th scope="col">File</th>
+                            <th scope="col" class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            @* TimeSpan daysleft = (item.DeadLine.Date - DateTime.Today); *@
+                            var daysleft = (item.DeadLine.Date - DateTime.Today).Days;
+                            <tr>
+
+                                <td>
+                                    <span class="fw-semibold">
+                                        @item.Title
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="text-muted">
+                                        @item.Description
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @if(daysleft==1)
+                                    {
+                                        <span class="badge bg-danger text-dark ">
+                                            <i class="bi bi-calendar-event"></i>
+                                            @item.DeadLine
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="bi bi-calendar-event"></i>
+                                        @item.DeadLine
+                                    </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.File))
+                                    {
+                                        <span class="badge bg-success">
+                                            @* <i class="bi bi-file-earmark"></i> *@
+                                            <a href="~/files/@item.File" download >DownLoad</a>
+                                            
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">
+                                            No file
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="text-center">
+
+                                    <div class="d-flex justify-content-center gap-2">
+
+                                        <a asp-controller="Task"
+                                           asp-action="Update"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-outline-primary btn-sm">
+                                            <i class="bi bi-pencil"></i>
+                                            Edit
+                                        </a>
+
+                                        <a asp-controller="Task"
+                                           asp-action="Delete"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-outline-danger btn-sm">
+                                            <i class="bi bi-trash"></i>
+                                            Delete
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+    <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-center">
+            <li class="page-item"><a class="page-link @(ViewBag.CurrentPage == 1 ? "disable" : "")" href="#">Previous</a></li>
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
             {
-                <tr>
-                    
-                    <td>@item.Title</td>
-                    <td>@item.Description</td>
-                    <td>@item.DeadLine</td>
-                    <td>@item.File</td>
-                    <td>
-                        <a href="/Task/Update/@item.Id" class="btn">Edit</a>
-                        <a href="/Task/Delete/@item.Id" class="btn">Delete</a>
-                    </td>
-                    
-                    
-                </tr>
+                <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")"><a class="page-link" href="/Task/Index?page=@i">@i</a></li>
                 
             }
-
-        </tbody>
-    </table>
+            <li class="page-item"><a class="page-link @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disable" : "")" href="#">Next</a></li>
+        </ul>
+    </nav>
 
 
 </div>
-

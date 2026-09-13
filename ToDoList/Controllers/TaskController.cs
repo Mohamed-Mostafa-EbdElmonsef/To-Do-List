@@ -9,9 +9,19 @@ namespace ToDoList.Controllers
     public class TaskController : Controller
     {
         private readonly ApplicationDbContext dbContext = new ApplicationDbContext();
-        public IActionResult Index()
+        public IActionResult Index(DateTime? deadline,int page = 1)
         {
             var tasks = dbContext.Tasks.AsQueryable();
+            tasks = tasks.OrderBy(e=>e.DeadLine);
+            if (deadline.HasValue)
+            {
+                tasks = tasks.Where(e => e.DeadLine.Date == deadline.Value.Date);
+            }
+            
+            ViewBag.TotalPages = (int)Math.Ceiling((double)tasks.Count() / 3);
+            ViewBag.CurrentPage = page;
+            tasks = tasks.Skip((page-1)*5).Take(5);
+
             return View(tasks.AsEnumerable());
         }
         [HttpGet]
